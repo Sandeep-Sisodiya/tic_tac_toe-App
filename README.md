@@ -29,7 +29,7 @@ Supports **two-player gameplay** on the same device with a glowing popup UI, sco
 
 ## Demo Video
 
-[Watch the Demo Video](https://drive.google.com/your-demo-video-link)
+[Watch the Demo Video](https://drive.google.com/file/d/1Ow4Q7oaBVVt8f9IFiCWjM5Pw9lAnq-mV/view?usp=sharing)
 
 ---
 
