@@ -18,8 +18,8 @@ class _HomeScreenState extends State<HomeScreen> {
   int countdownValue = 3;
   Timer? _countdownTimer;
   bool isManualReset = false;
-  bool showStartPopup = true; // show "Let's Play" initially
-  bool firstGameStarted = false; // Track if Round 1 has started
+  bool showStartPopup = true;
+  bool firstGameStarted = false;
 
 
 
@@ -27,16 +27,14 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
 
-    // Show "Let's Play" popup for 2 seconds
     Future.delayed(const Duration(milliseconds: 3300), () {
       setState(() {
         showStartPopup = false;
-        firstGameStarted = true; // Round 1 is now ready
+        firstGameStarted = true;
       });
       _logic.board = List.filled(9, '');
       _logic.currentPlayer = 'X';
       _logic.winningLine = null;
-      // Do NOT call _startNextGameCountdown yet; Round 1 begins normally
     });
   }
 
@@ -55,7 +53,6 @@ class _HomeScreenState extends State<HomeScreen> {
       setState(() {});
 
       if (result.status != GameStatus.ongoing) {
-        // Only start next round countdown if first round has already been played
         if (firstGameStarted) {
           _startNextGameCountdown();
         }
@@ -94,7 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
           showCountdown = false;
 
           if (resetAll && isManualReset) {
-            _logic.reset(); // resets board & scores
+            _logic.reset();
             roundCount = 1;
             isManualReset = false;
           } else {
@@ -116,7 +113,6 @@ class _HomeScreenState extends State<HomeScreen> {
     final screenWidth = MediaQuery.of(context).size.width;
 
     return Scaffold(
-      // Gradient AppBar
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(60),
         child: AppBar(
@@ -201,7 +197,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     const SizedBox(height: 20),
 
-                    // Current player and Reset button together
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -221,7 +216,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               fontWeight: FontWeight.bold,
                               color: _logic.currentPlayer == 'X'
                                   ? Colors.cyanAccent
-                                  : Colors.pinkAccent, // X = cyan, O = pink
+                                  : Colors.pinkAccent,
                             ),
                           ),
                         ),
@@ -238,7 +233,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 end: Alignment.bottomRight,
                               ),
                               borderRadius: BorderRadius.circular(16),
-                              border: Border.all(color: Colors.white, width: 2), // White border
+                              border: Border.all(color: Colors.white, width: 2),
                               boxShadow: const [
                                 BoxShadow(
                                   color: Colors.black26,
@@ -296,8 +291,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
 
-            // Countdown overlay
-            // Countdown overlay
             if (showCountdown)
               Container(
                 color: Colors.black.withOpacity(0.7),
@@ -306,7 +299,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        countdownMessage, // dynamically set message
+                        countdownMessage,
                         style: const TextStyle(color: Colors.white, fontSize: 18),
                       ),
                       const SizedBox(height: 16),
@@ -332,7 +325,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildStatusArea() {
     final result = _logic.getResult();
     if (result.status == GameStatus.ongoing) {
-      return const SizedBox(height: 0); // no status needed
+      return const SizedBox(height: 0);
     } else if (result.status == GameStatus.draw) {
       return const Text(
         "It's a Draw!",
